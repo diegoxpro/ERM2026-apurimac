@@ -516,7 +516,11 @@ function FormularioActa({
   const [observaciones, setObservaciones] = useState('');
   const [foto, setFoto] = useState<string | null>(null);
   const [comprimiendo, setComprimiendo] = useState(false);
-  const [titularId, setTitularId] = useState(mesa.personeroId ?? '');
+  // El coordinador solo puede registrar a nombre de sus propios personeros: si la mesa
+  // es de otro equipo, el acta queda a su nombre.
+  const [titularId, setTitularId] = useState(
+    usuario?.rol === 'COORDINADOR' && !personeros.some((p) => p.id === mesa.personeroId) ? '' : (mesa.personeroId ?? ''),
+  );
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
