@@ -68,7 +68,7 @@ function Layout({ children }: { children: ReactNode }) {
 }
 
 // Rutas que ve el coordinador; cualquier otra lo devuelve a Resultados.
-const RUTAS_COORDINADOR = ['/resultados', '/mesas-actas'];
+const RUTAS_COORDINADOR = ['/resultados', '/mesas-actas', '/llenar-actas'];
 
 function RutaPrivada({ children }: { children: ReactNode }) {
   const { usuario, cargando } = useAuth();
