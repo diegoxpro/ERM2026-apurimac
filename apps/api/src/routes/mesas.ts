@@ -133,8 +133,9 @@ mesasRouter.put('/:mesaId', async (req, res) => {
 });
 
 mesasRouter.delete('/:mesaId', async (req, res) => {
-  if (!['ADMIN', 'COORDINADOR'].includes(req.usuario!.rol)) {
-    return res.status(403).json({ error: 'No tienes permiso para eliminar mesas' });
+  // Solo el administrador elimina mesas; el coordinador puede verlas y llenar sus actas.
+  if (req.usuario!.rol !== 'ADMIN') {
+    return res.status(403).json({ error: 'Solo el administrador puede eliminar mesas' });
   }
   const actas = await prisma.acta.count({ where: { mesaId: req.params.mesaId } });
   if (actas > 0) {
