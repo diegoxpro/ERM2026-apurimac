@@ -100,8 +100,8 @@ localesRouter.put('/:localId', async (req, res) => {
 });
 
 localesRouter.delete('/:localId', async (req, res) => {
-  if (!['ADMIN', 'COORDINADOR'].includes(req.usuario!.rol)) {
-    return res.status(403).json({ error: 'No tienes permiso para eliminar locales' });
+  if (req.usuario!.rol !== 'ADMIN') {
+    return res.status(403).json({ error: 'Solo el administrador puede eliminar locales' });
   }
   const mesas = await prisma.mesa.count({ where: { localVotacionId: req.params.localId } });
   if (mesas > 0) {
