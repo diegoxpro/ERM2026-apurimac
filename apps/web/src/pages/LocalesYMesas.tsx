@@ -61,7 +61,7 @@ export default function LocalesYMesas() {
           <h2>Locales y mesas</h2>
           <p>Cada local pertenece a un distrito, y de ahí sale la cédula de sus mesas</p>
         </div>
-        <button className="btn" onClick={() => setMostrarModal(true)}>
+        <button className="btn btn-nuevo" onClick={() => setMostrarModal(true)}>
           + Nuevo local
         </button>
       </div>
@@ -86,7 +86,7 @@ export default function LocalesYMesas() {
         {locales && locales.length === 0 && <div className="vacio">No se encontraron locales.</div>}
 
         {locales && locales.length > 0 && (
-          <table className="tabla">
+          <table className="tabla tabla-tarjetas">
             <thead>
               <tr>
                 <th>Local</th>
@@ -99,14 +99,14 @@ export default function LocalesYMesas() {
             <tbody>
               {pag.visibles.map((l) => (
                 <tr key={l.id}>
-                  <td>
+                  <td className="celda-titulo">
                     <strong>{l.nombre}</strong>
                     <div className="subtexto">{l.direccion}</div>
                   </td>
-                  <td>{l.distrito}</td>
-                  <td>{l.provincia}</td>
-                  <td>{l.totalMesas}</td>
-                  <td style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+                  <td data-label="Distrito">{l.distrito}</td>
+                  <td data-label="Provincia">{l.provincia}</td>
+                  <td data-label="Mesas">{l.totalMesas}</td>
+                  <td className="celda-acciones">
                     <button className="btn pequeno secundario" onClick={() => setLocalMesas(l)}>
                       Mesas
                     </button>
@@ -298,7 +298,7 @@ function ModalMesas({ local, onCerrar, onCambio }: { local: LocalDTO; onCerrar: 
         {error && <div className="mensaje error">{error}</div>}
 
         {mesas && mesas.length > 0 && (
-          <table className="tabla">
+          <table className="tabla tabla-tarjetas">
             <thead>
               <tr>
                 <th>Código</th>
@@ -310,10 +310,12 @@ function ModalMesas({ local, onCerrar, onCambio }: { local: LocalDTO; onCerrar: 
             <tbody>
               {pagMesas.visibles.map((m) => (
                 <tr key={m.id}>
-                  <td>{m.codigo}</td>
-                  <td>{m.electores}</td>
-                  <td>{m.personeroNombre ?? '—'}</td>
-                  <td>
+                  <td className="celda-titulo">
+                    <strong>Mesa {m.codigo}</strong>
+                  </td>
+                  <td data-label="Electores">{m.electores}</td>
+                  <td data-label="Personero">{m.personeroNombre ?? '—'}</td>
+                  <td className="celda-acciones">
                     <button className="btn pequeno peligro" onClick={() => eliminarMesa(m)}>
                       Eliminar
                     </button>
