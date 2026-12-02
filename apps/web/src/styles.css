@@ -379,6 +379,7 @@ button.btn svg { width: 16px; height: 16px; }
   .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; }
   .sidebar .brand { display: none; }
   .sidebar nav { flex-direction: row; }
+  .sidebar nav a { white-space: nowrap; }
   .stat-cards { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .especiales-grid { grid-template-columns: 1fr; }
@@ -430,4 +431,37 @@ button.btn svg { width: 16px; height: 16px; }
 @media (max-width: 640px) {
   .fila-mesa-acciones { width: 100%; }
   .fila-mesa-acciones .btn { flex: 1; }
+}
+
+/* --- Tablas que en el celular se vuelven tarjetas (Locales y mesas) --- */
+table.tabla-tarjetas td.celda-acciones { display: flex; gap: 8px; justify-content: flex-end; }
+
+@media (max-width: 640px) {
+  .page { padding: 14px; }
+  .page-header h2 { font-size: 19px; }
+  .page-header .btn-nuevo { width: 100%; justify-content: center; padding: 11px 16px; }
+  .card { padding: 14px; }
+  .toolbar .buscador { min-width: 0; flex-basis: 100%; }
+  .toolbar select { width: 100%; min-width: 0; }
+
+  table.tabla-tarjetas thead { display: none; }
+  table.tabla-tarjetas, table.tabla-tarjetas tbody, table.tabla-tarjetas tr, table.tabla-tarjetas td { display: block; width: 100%; }
+  table.tabla-tarjetas tr {
+    border: 1px solid var(--color-borde); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: white;
+  }
+  table.tabla-tarjetas tr:last-child { margin-bottom: 0; }
+  table.tabla-tarjetas td { padding: 3px 0; border-bottom: none; }
+  table.tabla-tarjetas td[data-label] { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+  table.tabla-tarjetas td[data-label]::before { content: attr(data-label); color: #6b7280; font-weight: 600; }
+  table.tabla-tarjetas td.celda-titulo { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid #f0f2f6; }
+  table.tabla-tarjetas td.celda-acciones { padding-top: 10px; }
+  table.tabla-tarjetas td.celda-acciones .btn { flex: 1; justify-content: center; padding: 9px 12px; font-size: 13px; }
+
+  .paginacion { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
+  .paginacion > div { justify-content: space-between; }
+  .paginacion > div .btn { flex: 1; justify-content: center; }
+
+  .modal-fondo { padding: 8px; align-items: flex-end; }
+  .modal { padding: 16px; max-height: 94vh; }
+  .modal-footer .btn { flex: 1; justify-content: center; }
 }
