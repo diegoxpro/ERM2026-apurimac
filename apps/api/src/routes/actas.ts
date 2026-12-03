@@ -277,7 +277,10 @@ export function buildActasRouter(io: SocketIOServer) {
     const offset = parseInt(String(req.query.offset ?? '0'), 10) || 0;
 
     const where: any = {};
-    if (req.usuario!.rol === 'COORDINADOR') where.personero = { coordinadorId: req.usuario!.sub };
+    // Coordinador: actas de sus personeros y las que él mismo registró a su nombre.
+    if (req.usuario!.rol === 'COORDINADOR') {
+      where.OR = [{ personero: { coordinadorId: req.usuario!.sub } }, { personeroId: req.usuario!.sub }];
+    }
     if (cargo) where.cargo = cargo;
     if (estado) where.estado = estado;
     if (search) where.mesa = { codigo: { contains: search } };

@@ -11,13 +11,14 @@ interface ItemNav {
 
 const ITEMS: ItemNav[] = [
   { to: '/resultados', label: 'Resultados', icono: IconChart, roles: ['ADMIN', 'COORDINADOR'] },
-  // El coordinador ve Resultados, sus mesas/actas y Llenar actas (cualquier mesa).
+  // El coordinador ve Resultados, sus mesas/actas, Usuarios (solo sus personeros),
+  // Llenar actas (cualquier mesa) y Actas recibidas (las de su equipo).
   { to: '/mesas-actas', label: 'Mesas y actas', icono: IconEdit, roles: ['COORDINADOR'] },
-  { to: '/usuarios', label: 'Usuarios', icono: IconUsers, roles: ['ADMIN'] },
+  { to: '/usuarios', label: 'Usuarios', icono: IconUsers, roles: ['ADMIN', 'COORDINADOR'] },
   { to: '/locales', label: 'Locales y mesas', icono: IconPin, roles: ['ADMIN'] },
   { to: '/asignacion', label: 'Asignación de mesas', icono: IconUserCheck, roles: ['ADMIN'] },
   { to: '/llenar-actas', label: 'Llenar actas', icono: IconEdit, roles: ['ADMIN', 'COORDINADOR', 'PERSONERO'] },
-  { to: '/actas', label: 'Actas recibidas', icono: IconFile, roles: ['ADMIN'] },
+  { to: '/actas', label: 'Actas recibidas', icono: IconFile, roles: ['ADMIN', 'COORDINADOR'] },
   { to: '/configuracion', label: 'Configuración', icono: IconSettings, roles: ['ADMIN'] },
 ];
 
