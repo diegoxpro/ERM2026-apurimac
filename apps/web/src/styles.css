@@ -435,6 +435,8 @@ button.btn svg { width: 16px; height: 16px; }
 
 /* --- Tablas que en el celular se vuelven tarjetas (Locales y mesas) --- */
 table.tabla-tarjetas td.celda-acciones { display: flex; gap: 8px; justify-content: flex-end; }
+.acciones-header { display: flex; gap: 8px; flex-wrap: wrap; }
+.solo-movil { display: none; }
 
 @media (max-width: 640px) {
   .page { padding: 14px; }
@@ -452,7 +454,14 @@ table.tabla-tarjetas td.celda-acciones { display: flex; gap: 8px; justify-conten
   table.tabla-tarjetas tr:last-child { margin-bottom: 0; }
   table.tabla-tarjetas td { padding: 3px 0; border-bottom: none; }
   table.tabla-tarjetas td[data-label] { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
-  table.tabla-tarjetas td[data-label]::before { content: attr(data-label); color: #6b7280; font-weight: 600; }
+  table.tabla-tarjetas td[data-label]::before { content: attr(data-label); color: #6b7280; font-weight: 600; flex-shrink: 0; }
+  table.tabla-tarjetas td[data-label] { text-align: right; }
+  table.tabla-tarjetas td[data-label] .subtexto { margin-top: 1px; }
+  .solo-movil { display: inline; }
+  .acciones-header { width: 100%; }
+  .acciones-header .btn { flex: 1; justify-content: center; }
+  /* Red de seguridad: una tabla que no se adaptó se desplaza dentro de su tarjeta, no mueve la página. */
+  .card { overflow-x: auto; }
   table.tabla-tarjetas td.celda-titulo { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid #f0f2f6; }
   table.tabla-tarjetas td.celda-acciones { padding-top: 10px; }
   table.tabla-tarjetas td.celda-acciones .btn { flex: 1; justify-content: center; padding: 9px 12px; font-size: 13px; }

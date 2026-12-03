@@ -118,8 +118,9 @@ export default function ModalCargaMasiva({ onCerrar }: { onCerrar: () => void })
               <div className="card" style={{ marginBottom: 0 }}>
                 <strong>Contraseñas temporales</strong>
                 <p className="subtexto" style={{ margin: '4px 0 10px' }}>
-                  Para los administradores y coordinadores nuevos. Se muestran <strong>solo esta vez</strong>: descárgalas
-                  ahora y entrégalas a cada persona. Los personeros no necesitan contraseña.
+                  Para los administradores y coordinadores nuevos. Los coordinadores entran con su DNI como usuario y
+                  como clave. Las de administradores se muestran <strong>solo esta vez</strong>: descárgalas ahora. Los
+                  personeros no necesitan contraseña.
                 </p>
                 <table className="tabla">
                   <thead>

@@ -253,7 +253,7 @@ export default function LlenarActas({ modo }: { modo?: 'coordinador' } = {}) {
           </p>
         </div>
         {lectorDisponible && !esCoordinador && (
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="acciones-header">
             <button className="btn" onClick={() => fotoRef.current?.click()} disabled={!!leyendoFoto}>
               <IconCamera /> {leyendoFoto ?? 'Leer acta con foto'}
             </button>
@@ -377,7 +377,7 @@ export default function LlenarActas({ modo }: { modo?: 'coordinador' } = {}) {
         {hayFiltro && mesas && mesas.length === 0 && <div className="vacio">Sin resultados para los filtros elegidos.</div>}
 
         {hayFiltro && mesas && mesas.length > 0 && (
-          <table className="tabla">
+          <table className="tabla tabla-tarjetas">
             <thead>
               <tr>
                 <th>Mesa</th>
@@ -391,21 +391,26 @@ export default function LlenarActas({ modo }: { modo?: 'coordinador' } = {}) {
             <tbody>
               {pagMesas.visibles.map((m) => (
                 <tr key={m.id}>
-                  <td>
-                    <strong>{m.codigo}</strong>
+                  <td className="celda-titulo">
+                    <strong>
+                      <span className="solo-movil">Mesa </span>
+                      {m.codigo}
+                    </strong>
                   </td>
-                  <td>
-                    {m.localVotacion}
-                    <div className="subtexto">
-                      {m.distrito}, {m.provincia}
+                  <td data-label="Local">
+                    <div>
+                      {m.localVotacion}
+                      <div className="subtexto">
+                        {m.distrito}, {m.provincia}
+                      </div>
                     </div>
                   </td>
-                  <td>{m.personeroNombre ?? '—'}</td>
-                  <td>{m.electores}</td>
-                  <td>
+                  <td data-label="Personero">{m.personeroNombre ?? '—'}</td>
+                  <td data-label="Electores">{m.electores}</td>
+                  <td data-label="Avance">
                     {m.actasRegistradas} de {m.actasEsperadas} actas
                   </td>
-                  <td>
+                  <td className="celda-acciones">
                     <button className="btn pequeno" onClick={() => abrirMesa(m)}>
                       {m.actasRegistradas >= m.actasEsperadas ? 'Ver' : 'Llenar'}
                     </button>

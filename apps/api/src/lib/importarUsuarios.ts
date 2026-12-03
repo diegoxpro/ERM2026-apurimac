@@ -218,7 +218,8 @@ export async function ejecutarImportacion(filas: FilaInterna[], importador: Auth
   const credenciales: ResultadoImportacionDTO['credenciales'] = [];
   const hashPorDni = new Map<string, string>();
   for (const f of nuevosConClave) {
-    const password = contrasenaTemporal();
+    // Coordinadores: clave por defecto = su DNI. Administradores: clave temporal aleatoria.
+    const password = f.rol === 'COORDINADOR' ? f.dni : contrasenaTemporal();
     credenciales.push({ dni: f.dni, nombre: f.nombre, rol: f.rol!, password });
     hashPorDni.set(f.dni, await bcrypt.hash(password, 10));
   }
