@@ -113,8 +113,10 @@ usuariosRouter.post('/', async (req, res) => {
   const existente = await prisma.usuario.findUnique({ where: { dni: input.dni } });
   if (existente) return res.status(409).json({ error: 'Ya existe un usuario con ese DNI' });
 
-  if (!input.password && input.rol !== 'PERSONERO') {
-    return res.status(400).json({ error: 'La contraseña es obligatoria para administradores y coordinadores' });
+  // Coordinador sin contraseña: su clave por defecto es su DNI (usuario = DNI, clave = DNI).
+  if (!input.password && input.rol === 'COORDINADOR') input.password = input.dni;
+  if (!input.password && input.rol === 'ADMIN') {
+    return res.status(400).json({ error: 'La contraseña es obligatoria para administradores' });
   }
   // Sin contraseña se guarda un hash de un valor aleatorio: nadie puede usarla en /login.
   const passwordHash = await bcrypt.hash(input.password ?? randomBytes(32).toString('hex'), 10);

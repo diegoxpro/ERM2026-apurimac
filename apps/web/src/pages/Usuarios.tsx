@@ -217,7 +217,7 @@ function ModalNuevoUsuario({
         email: email || undefined,
         telefono: telefono || undefined,
         rol,
-        password: rol === 'PERSONERO' ? undefined : password,
+        password: rol === 'PERSONERO' || !password ? undefined : password,
         coordinadorId: rol === 'PERSONERO' ? coordinadorId : undefined,
       };
       await apiFetch('/api/usuarios', { method: 'POST', body: JSON.stringify(input) });
@@ -291,6 +291,14 @@ function ModalNuevoUsuario({
             <p className="subtexto" style={{ marginTop: 0 }}>
               Los personeros ingresan a la app solo con su DNI; no necesitan contraseña.
             </p>
+          ) : rol === 'COORDINADOR' ? (
+            <div className="form-row">
+              <label>Contraseña (opcional)</label>
+              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} placeholder="Vacía = su DNI" />
+              <p className="subtexto" style={{ margin: '4px 0 0' }}>
+                Si la dejas vacía, el coordinador entra con usuario = su DNI y clave = su DNI.
+              </p>
+            </div>
           ) : (
             <div className="form-row">
               <label>Contraseña</label>
