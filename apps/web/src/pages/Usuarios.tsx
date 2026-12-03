@@ -205,7 +205,8 @@ function ModalNuevoUsuario({
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (rol === 'PERSONERO' && !coordinadorId) {
+    // Si quien crea es un coordinador, el personero queda en su equipo (lo asigna la API).
+    if (rol === 'PERSONERO' && !soloPersonero && !coordinadorId) {
       setError('Selecciona el coordinador del que depende este personero');
       return;
     }
@@ -218,7 +219,7 @@ function ModalNuevoUsuario({
         telefono: telefono || undefined,
         rol,
         password: rol === 'PERSONERO' || !password ? undefined : password,
-        coordinadorId: rol === 'PERSONERO' ? coordinadorId : undefined,
+        coordinadorId: rol === 'PERSONERO' && !soloPersonero ? coordinadorId : undefined,
       };
       await apiFetch('/api/usuarios', { method: 'POST', body: JSON.stringify(input) });
       onCreado();
